@@ -45,7 +45,7 @@
   }
   function productCard(p) {
     return `<article class="card ${p.available ? '' : 'out'}" data-p="${p.id}" style="cursor:pointer">
-      <div class="media">${media(p.image_id, p.name)}
+      <div class="media">${media(p, p.name)}
         ${p.is_daily ? '<span class="tag daily">Oggi</span>' : `<span class="tag">${esc(KIND[p.kind] || p.kind || '')}</span>`}
         ${p.available ? '' : '<span class="tag out">Esaurito</span>'}
       </div>
@@ -72,7 +72,7 @@
   $('#products').addEventListener('click', e => {
     const c = e.target.closest('[data-p]'); if (!c) return;
     const p = data.products.find(x => x.id == c.dataset.p);
-    modal(`<div class="media">${media(p.image_id, p.name)}</div>
+    modal(`<div class="media">${media(p, p.name)}</div>
       <h2>${esc(p.name)}</h2>
       <div class="muted">${esc(p.origin || '')}${p.origin ? ' · ' : ''}${esc(KIND[p.kind] || '')}</div>
       <div class="price" style="font-family:var(--serif);font-size:1.8rem;color:var(--teal);font-weight:700;margin:.5rem 0">${eur(p.price)}${p.price ? ` <small style="font-size:.9rem;color:var(--muted)">/${esc(p.unit || 'kg')}</small>` : ''}</div>
@@ -89,7 +89,7 @@
   $('#boxes').innerHTML = data.boxes.map(b => {
     const soldOut = b.qty_available !== null && b.qty_available <= 0;
     return `<article class="card box-card ${soldOut ? 'out' : ''}">
-      <div class="media">${media(b.image_id, b.name)}
+      <div class="media">${media(b, b.name)}
         ${b.featured ? '<span class="tag daily">In evidenza</span>' : ''}
         ${soldOut ? '<span class="tag out">Esaurita</span>' : (b.qty_available !== null && b.qty_available <= 5 ? `<span class="tag out" style="background:var(--gold)">Ultime ${b.qty_available}</span>` : '')}
       </div>

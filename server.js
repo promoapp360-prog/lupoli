@@ -366,9 +366,9 @@ admin.post('/customers/:id/redeem', wrap(async (req, res) => {
 
 /* CRUD generico per prodotti, box, offerte, premi */
 const ENTITIES = {
-  products: { fields: ['name', 'category', 'origin', 'kind', 'price', 'unit', 'description', 'cooking_tips', 'image_id', 'is_daily', 'available', 'sort'], order: 'is_daily DESC, sort, name' },
-  boxes: { fields: ['name', 'description', 'contents', 'price', 'serves', 'qty_available', 'online', 'featured', 'image_id', 'sort'], order: 'online DESC, featured DESC, sort, name' },
-  offers: { fields: ['title', 'description', 'badge', 'valid_until', 'active', 'image_id', 'sort'], order: 'active DESC, sort, id DESC' },
+  products: { fields: ['name', 'category', 'origin', 'kind', 'price', 'unit', 'description', 'cooking_tips', 'image_id', 'image_url', 'is_daily', 'available', 'sort'], order: 'is_daily DESC, sort, name' },
+  boxes: { fields: ['name', 'description', 'contents', 'price', 'serves', 'qty_available', 'online', 'featured', 'image_id', 'image_url', 'sort'], order: 'online DESC, featured DESC, sort, name' },
+  offers: { fields: ['title', 'description', 'badge', 'valid_until', 'active', 'image_id', 'image_url', 'sort'], order: 'active DESC, sort, id DESC' },
   rewards: { fields: ['name', 'description', 'points', 'active', 'sort'], order: 'points' },
 };
 const entity = (req, res) => {
