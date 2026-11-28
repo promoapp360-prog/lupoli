@@ -63,7 +63,7 @@
     products: {
       title: 'prodotto', fields: [
         ['name', 'Nome', 'text', true], ['category', 'Categoria', CATS], ['kind', 'Tipo', KIND], ['origin', 'Provenienza', 'text'],
-        ['price', 'Prezzo (€)', 'number'], ['unit', 'Unità', UNITS], ['image_id', 'Foto', 'image'],
+        ['price', 'Prezzo (€)', 'number'], ['unit', 'Unità', UNITS], ['image_id', 'Foto', 'image'], ['image_url', 'Oppure link a una foto', 'text'],
         ['description', 'Descrizione', 'textarea'], ['cooking_tips', 'Come cucinarlo (consiglio)', 'textarea'],
         ['is_daily', 'Nel pescato di oggi', 'bool'], ['available', 'Disponibile', 'bool'], ['sort', 'Ordine', 'number'],
       ], defaults: { category: 'pesce', kind: 'pescato', unit: 'kg', available: true, is_daily: true, sort: 0 },
@@ -71,7 +71,7 @@
     boxes: {
       title: 'box', fields: [
         ['name', 'Nome della box', 'text', true], ['price', 'Prezzo (€)', 'number'], ['serves', 'Per quante persone', 'text'],
-        ['qty_available', 'Quantità disponibili (vuoto = illimitate)', 'number'], ['image_id', 'Foto', 'image'],
+        ['qty_available', 'Quantità disponibili (vuoto = illimitate)', 'number'], ['image_id', 'Foto', 'image'], ['image_url', 'Oppure link a una foto', 'text'],
         ['description', 'Descrizione', 'textarea'], ['contents', 'Contenuto (una voce per riga)', 'textarea'],
         ['online', 'Online sul sito', 'bool'], ['featured', 'In evidenza', 'bool'], ['sort', 'Ordine', 'number'],
       ], defaults: { online: true, featured: false, sort: 0 },
@@ -97,7 +97,7 @@
       const val = v[k] == null ? '' : v[k];
       if (type === 'bool') return `<label class="check"><input type="checkbox" name="${k}" ${val ? 'checked' : ''}> ${label}</label>`;
       if (type === 'textarea') return `<label>${label}<textarea name="${k}">${esc(val)}</textarea></label>`;
-      if (type === 'image') return `<div class="img-pick"><div class="th" id="imgTh">${media(val, '')}</div><div><input type="hidden" name="${k}" value="${esc(val)}"><label class="btn sm ghost" style="display:inline-flex">📷 ${val ? 'Cambia foto' : 'Carica foto'}<input type="file" accept="image/*" id="imgIn" hidden></label>${val ? ' <button type="button" class="btn sm" style="background:none;color:var(--red)" id="imgDel">Rimuovi</button>' : ''}</div></div>`;
+      if (type === 'image') return `<div class="img-pick"><div class="th" id="imgTh">${media({ image_id: val, image_url: v.image_url }, '')}</div><div><input type="hidden" name="${k}" value="${esc(val)}"><label class="btn sm ghost" style="display:inline-flex">📷 ${val ? 'Cambia foto' : 'Carica foto'}<input type="file" accept="image/*" id="imgIn" hidden></label>${val ? ' <button type="button" class="btn sm" style="background:none;color:var(--red)" id="imgDel">Rimuovi</button>' : ''}</div></div>`;
       if (typeof type === 'object') return `<label>${label}<select name="${k}">${Object.entries(type).map(([o, l]) => `<option value="${o}" ${val === o ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
       return `<label>${label}<input name="${k}" type="${type}" ${type === 'number' ? 'step="any" inputmode="decimal"' : ''} value="${esc(type === 'date' ? String(val).slice(0, 10) : val)}" ${req ? 'required' : ''}></label>`;
     };
@@ -368,7 +368,7 @@
       const q = $('#q').value.toLowerCase();
       $('#list').innerHTML = items.filter(p => !q || p.name.toLowerCase().includes(q)).map(p => `
         <div class="row" data-id="${p.id}">
-          <div class="th">${media(p.image_id, p.name)}</div>
+          <div class="th">${media(p, p.name)}</div>
           <div class="main"><b>${esc(p.name)}</b><span class="small muted">${esc(CATS[p.category] || '')} · ${esc(KIND[p.kind] || '')}${p.origin ? ' · ' + esc(p.origin) : ''}</span></div>
           <div class="acts">
             <input class="price-in" data-field="price" value="${p.price == null ? '' : Number(p.price)}" inputmode="decimal" title="Prezzo €/${esc(p.unit)}">
@@ -406,7 +406,7 @@
         <div class="toolbar"><div><h2 style="margin:0">Box di mare</h2><p class="muted small" style="margin:0">Metti online o offline una box con un tocco, senza cancellarla.</p></div><button class="btn" id="add">+ Nuova box</button></div>
         <div id="list">${items.map(b => `
           <div class="row" data-id="${b.id}">
-            <div class="th">${media(b.image_id, b.name)}</div>
+            <div class="th">${media(b, b.name)}</div>
             <div class="main"><b>${esc(b.name)}</b><span class="small muted">${eur(b.price)}${b.serves ? ' · ' + esc(b.serves) : ''}</span></div>
             <div class="acts">
               <input class="price-in" data-field="qty_available" value="${b.qty_available == null ? '' : b.qty_available}" placeholder="∞" inputmode="numeric" title="Quantità disponibili" style="width:60px">

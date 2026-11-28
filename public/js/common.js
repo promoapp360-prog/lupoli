@@ -38,9 +38,14 @@ const MK = (() => {
   const eur = n => (n == null || n === '') ? '' : '€ ' + Number(n).toFixed(2).replace('.', ',').replace(',00', '');
   const date = d => d ? new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   const dateTime = d => d ? new Date(d).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  const media = (imageId, alt) => imageId
-    ? `<img src="/img/${imageId}" alt="${esc(alt)}" loading="lazy">`
-    : `<div class="ph">${FISH()}</div>`;
+  // accetta un id immagine oppure un oggetto con image_id / image_url
+  const media = (x, alt) => {
+    const id = x && typeof x === 'object' ? x.image_id : x;
+    const url = x && typeof x === 'object' ? x.image_url : null;
+    if (id) return `<img src="/img/${id}" alt="${esc(alt)}" loading="lazy">`;
+    if (url) return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
+    return `<div class="ph">${FISH()}</div>`;
+  };
 
   let toastTimer;
   function toast(msg, err) {

@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS products (
   description TEXT,
   cooking_tips TEXT,
   image_id INT,
+  image_url TEXT,
   is_daily BOOLEAN DEFAULT false,
   available BOOLEAN DEFAULT true,
   sort INT DEFAULT 0,
@@ -54,6 +55,7 @@ CREATE TABLE IF NOT EXISTS boxes (
   online BOOLEAN DEFAULT true,
   featured BOOLEAN DEFAULT false,
   image_id INT,
+  image_url TEXT,
   sort INT DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT now()
 );
@@ -65,6 +67,7 @@ CREATE TABLE IF NOT EXISTS offers (
   valid_until DATE,
   active BOOLEAN DEFAULT true,
   image_id INT,
+  image_url TEXT,
   sort INT DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT now()
 );
@@ -116,6 +119,9 @@ CREATE TABLE IF NOT EXISTS campaigns (
   sent INT DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT now()
 );
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url TEXT;
+ALTER TABLE boxes ADD COLUMN IF NOT EXISTS image_url TEXT;
+ALTER TABLE offers ADD COLUMN IF NOT EXISTS image_url TEXT;
 CREATE INDEX IF NOT EXISTS idx_points_log_customer ON points_log(customer_id, created_at DESC);
 `;
 
@@ -174,6 +180,26 @@ const OFFERS = [
   ['Vinci un buono spesa da 20 €', 'Iscriviti al Club Marekiaro: ogni mese estraiamo un buono da 20 € tra gli iscritti.', 'Concorso', null],
 ];
 
+// Foto dimostrative (licenza Unsplash: uso libero anche commerciale)
+const SEED_IMAGES = {
+  'Spigola di mare': 'https://images.unsplash.com/photo-1760559468026-4b41081f8f61?w=900&q=75&auto=format&fit=crop',
+  'Gamberi rossi di Mazara': 'https://images.unsplash.com/photo-1684253188376-16c7875d04bc?w=900&q=75&auto=format&fit=crop',
+  'Polpo verace': 'https://images.unsplash.com/photo-1564492051408-8969bf1b8ffb?w=900&q=75&auto=format&fit=crop',
+  'Alici fresche': 'https://images.unsplash.com/photo-1576437293196-fc3080b75964?w=900&q=75&auto=format&fit=crop',
+  'Vongole veraci': 'https://images.unsplash.com/photo-1763575392558-7a83929678fd?w=900&q=75&auto=format&fit=crop',
+  'Orata': 'https://images.unsplash.com/photo-1628169987089-0380f0437eb3?w=900&q=75&auto=format&fit=crop',
+  'Calamari': 'https://images.unsplash.com/photo-1623910270365-9b45727235c4?w=900&q=75&auto=format&fit=crop',
+  'Cozze': 'https://images.unsplash.com/photo-1761473463061-b519f9588311?w=900&q=75&auto=format&fit=crop',
+  'Pesce spada': 'https://images.unsplash.com/photo-1594299197737-10a1a5573bc6?w=900&q=75&auto=format&fit=crop',
+  'Salmone norvegese': 'https://images.unsplash.com/photo-1499125562588-29fb8a56b5d5?w=900&q=75&auto=format&fit=crop',
+  'Seppie': 'https://images.unsplash.com/photo-1622228630227-10ea7eb888a3?w=900&q=75&auto=format&fit=crop',
+  'Scampi': 'https://images.unsplash.com/photo-1754587488691-23e866cb8643?w=900&q=75&auto=format&fit=crop',
+  'Box Frittura': 'https://images.unsplash.com/photo-1682264895449-f75b342cbab6?w=900&q=75&auto=format&fit=crop',
+  'Box Crudo': 'https://images.unsplash.com/photo-1651323018466-b36b7df1d2b1?w=900&q=75&auto=format&fit=crop',
+  'Box Zuppa di Mare': 'https://images.unsplash.com/photo-1571167366136-b57e07761625?w=900&q=75&auto=format&fit=crop',
+  'Box Vigilia': 'https://images.unsplash.com/photo-1713804708016-e1f61ea2c0ca?w=900&q=75&auto=format&fit=crop',
+};
+
 const REWARDS = [
   ['Buono 5 €', 'Sconto di 5 € sulla prossima spesa', 100],
   ['Box Frittura omaggio', 'Una Box Frittura in regalo', 250],
@@ -208,6 +234,12 @@ async function init() {
       await q('INSERT INTO rewards(name, description, points, sort) VALUES($1,$2,$3,$4)', [...r, i++]);
     }
     console.log('Dati dimostrativi inseriti.');
+  }
+  // foto dimostrative ai prodotti/box che non ne hanno una
+  for (const [name, url] of Object.entries(SEED_IMAGES)) {
+    for (const t of ['products', 'boxes']) {
+      await q(`UPDATE ${t} SET image_url=$1 WHERE name=$2 AND image_id IS NULL AND image_url IS NULL`, [url, name]);
+    }
   }
 }
 
