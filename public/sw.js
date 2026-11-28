@@ -1,5 +1,5 @@
 /* Service worker — Pescheria Marekiaro */
-const CACHE = 'marekiaro-v1';
+const CACHE = 'marekiaro-v2';
 const SHELL = ['/', '/club', '/css/style.css', '/js/common.js', '/js/site.js', '/js/club.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', e => {

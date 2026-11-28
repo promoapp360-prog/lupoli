@@ -97,7 +97,7 @@
       const val = v[k] == null ? '' : v[k];
       if (type === 'bool') return `<label class="check"><input type="checkbox" name="${k}" ${val ? 'checked' : ''}> ${label}</label>`;
       if (type === 'textarea') return `<label>${label}<textarea name="${k}">${esc(val)}</textarea></label>`;
-      if (type === 'image') return `<div class="img-pick"><div class="th" id="imgTh">${media({ image_id: val, image_url: v.image_url }, '')}</div><div><input type="hidden" name="${k}" value="${esc(val)}"><label class="btn sm ghost" style="display:inline-flex">📷 ${val ? 'Cambia foto' : 'Carica foto'}<input type="file" accept="image/*" id="imgIn" hidden></label>${val ? ' <button type="button" class="btn sm" style="background:none;color:var(--red)" id="imgDel">Rimuovi</button>' : ''}</div></div>`;
+      if (type === 'image') return `<div class="img-pick"><div class="th" id="imgTh">${media({ image_id: val, image_url: v.image_url, name: v.name }, '')}</div><div><input type="hidden" name="${k}" value="${esc(val)}"><label class="btn sm ghost" style="display:inline-flex">📷 ${val ? 'Cambia foto' : 'Carica foto'}<input type="file" accept="image/*" id="imgIn" hidden></label>${val ? ' <button type="button" class="btn sm" style="background:none;color:var(--red)" id="imgDel">Rimuovi</button>' : ''}</div></div>`;
       if (typeof type === 'object') return `<label>${label}<select name="${k}">${Object.entries(type).map(([o, l]) => `<option value="${o}" ${val === o ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
       return `<label>${label}<input name="${k}" type="${type}" ${type === 'number' ? 'step="any" inputmode="decimal"' : ''} value="${esc(type === 'date' ? String(val).slice(0, 10) : val)}" ${req ? 'required' : ''}></label>`;
     };

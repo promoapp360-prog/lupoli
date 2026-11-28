@@ -183,7 +183,7 @@ const OFFERS = [
 // Foto dimostrative (licenza Unsplash: uso libero anche commerciale)
 const SEED_IMAGES = {
   'Spigola di mare': 'https://images.unsplash.com/photo-1760559468026-4b41081f8f61?w=900&q=75&auto=format&fit=crop',
-  'Gamberi rossi di Mazara': 'https://images.unsplash.com/photo-1684253188376-16c7875d04bc?w=900&q=75&auto=format&fit=crop',
+  'Gamberi rossi di Mazara': 'https://images.unsplash.com/photo-1548587468-971ebe4c8c3b?w=900&q=75&auto=format&fit=crop',
   'Polpo verace': 'https://images.unsplash.com/photo-1564492051408-8969bf1b8ffb?w=900&q=75&auto=format&fit=crop',
   'Alici fresche': 'https://images.unsplash.com/photo-1576437293196-fc3080b75964?w=900&q=75&auto=format&fit=crop',
   'Vongole veraci': 'https://images.unsplash.com/photo-1763575392558-7a83929678fd?w=900&q=75&auto=format&fit=crop',
@@ -238,7 +238,7 @@ async function init() {
   // foto dimostrative ai prodotti/box che non ne hanno una
   for (const [name, url] of Object.entries(SEED_IMAGES)) {
     for (const t of ['products', 'boxes']) {
-      await q(`UPDATE ${t} SET image_url=$1 WHERE name=$2 AND image_id IS NULL AND image_url IS NULL`, [url, name]);
+      await q(`UPDATE ${t} SET image_url=$1 WHERE name=$2 AND image_id IS NULL AND (image_url IS NULL OR image_url LIKE 'https://images.unsplash.com/%')`, [url, name]);
     }
   }
 }

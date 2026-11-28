@@ -38,12 +38,49 @@ const MK = (() => {
   const eur = n => (n == null || n === '') ? '' : '€ ' + Number(n).toFixed(2).replace('.', ',').replace(',00', '');
   const date = d => d ? new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   const dateTime = d => d ? new Date(d).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  // accetta un id immagine oppure un oggetto con image_id / image_url
+  // Foto di riferimento per nome del pesce (licenza Unsplash, uso libero anche commerciale).
+  // Vale per ogni prodotto o box senza una foto caricata: basta che il nome contenga la parola.
+  const REF = [
+    [/gamber\w* ross|mazara|gamberon/i, '1548587468-971ebe4c8c3b'],
+    [/gamberett|mazzancoll|gamber/i, '1504309250229-4f08315f3b5c'],
+    [/spigol|branzin/i, '1760559468026-4b41081f8f61'],
+    [/orat/i, '1628169987089-0380f0437eb3'],
+    [/polp|moscardin/i, '1564492051408-8969bf1b8ffb'],
+    [/alic|acciug/i, '1576437293196-fc3080b75964'],
+    [/sard/i, '1567087978459-8a8eeac7bc75'],
+    [/vongol|lupin|tellin/i, '1763575392558-7a83929678fd'],
+    [/cozz/i, '1761473463061-b519f9588311'],
+    [/ostric/i, '1578882422378-9ed72be08b5e'],
+    [/calamar|totan/i, '1623910270365-9b45727235c4'],
+    [/sepp/i, '1622228630227-10ea7eb888a3'],
+    [/spada/i, '1594299197737-10a1a5573bc6'],
+    [/tonn/i, '1626056087728-05c3d180911a'],
+    [/salmon/i, '1499125562588-29fb8a56b5d5'],
+    [/baccal|stoccafiss/i, '1578135532148-56da9726952b'],
+    [/merluzz|nasell/i, '1498654200943-1088dd4438ae'],
+    [/trigli/i, '1566575071977-42fab7fae5c8'],
+    [/scamp/i, '1754587488691-23e866cb8643'],
+    [/astic|aragost/i, '1707995546451-26652656d51c'],
+    [/granch/i, '1553659971-f01207815844'],
+    [/ricc/i, '1604242741015-9f3aee94824b'],
+    [/frittur/i, '1682264895449-f75b342cbab6'],
+    [/crud/i, '1651323018466-b36b7df1d2b1'],
+    [/zupp|guazzett/i, '1571167366136-b57e07761625'],
+    [/vigili|natal|cenon/i, '1713804708016-e1f61ea2c0ca'],
+    [/pesc|box|misto/i, '1615141982883-c7ad0e69fd62'],
+  ];
+  const refPhoto = name => {
+    const hit = REF.find(([re]) => re.test(String(name || '')));
+    return hit ? `https://images.unsplash.com/photo-${hit[1]}?w=900&q=75&auto=format&fit=crop` : null;
+  };
+
+  // accetta un id immagine oppure un oggetto con image_id / image_url / name
   const media = (x, alt) => {
-    const id = x && typeof x === 'object' ? x.image_id : x;
-    const url = x && typeof x === 'object' ? x.image_url : null;
+    const obj = x && typeof x === 'object' ? x : null;
+    const id = obj ? obj.image_id : x;
+    const url = (obj && obj.image_url) || (obj ? refPhoto(obj.name || obj.title || alt) : null);
     if (id) return `<img src="/img/${id}" alt="${esc(alt)}" loading="lazy">`;
-    if (url) return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
+    if (url) return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:MK.FISH()}))">`;
     return `<div class="ph">${FISH()}</div>`;
   };
 
@@ -160,5 +197,5 @@ const MK = (() => {
 
   const logo = (cls = '') => `<a class="logo ${cls}" href="/">${ICONS.lighthouse}<span class="l-top">Pescheria</span><span class="l-script">Marekiaro</span></a>`;
 
-  return { ICONS, FISH, api, esc, eur, date, dateTime, media, toast, waLink, modal, close, initPWA, enablePush, pushActive, resizeImage, token, logo };
+  return { ICONS, FISH, refPhoto, api, esc, eur, date, dateTime, media, toast, waLink, modal, close, initPWA, enablePush, pushActive, resizeImage, token, logo };
 })();
