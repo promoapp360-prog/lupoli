@@ -1,0 +1,18 @@
+{
+  "name": "pescheria-marekiaro",
+  "version": "1.0.0",
+  "description": "Pescheria Marekiaro - sito, web app installabile, Club Marekiaro (tessera punti) e pannello di gestione",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "web-push": "^3.6.7"
+  }
+}

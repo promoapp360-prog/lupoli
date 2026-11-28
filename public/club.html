@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Club Marekiaro · La tua tessera punti</title>
+  <meta name="theme-color" content="#1d5e5a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Marekiaro">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { background: linear-gradient(180deg, var(--teal-dark) 0, var(--teal) 260px, var(--cream) 260px); min-height: 100vh; }
+    .club-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+    .club-top a.back { color: var(--cream); text-decoration: none; font-weight: 500; }
+    .panel { background: var(--white); border-radius: 22px; box-shadow: var(--shadow); padding: 1.4rem; margin: 1rem auto; max-width: 480px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); border-radius: 999px; padding: 4px; margin-bottom: 1.2rem; }
+    .tabs button { border: 0; background: none; padding: .7em; border-radius: 999px; font: 600 .95rem var(--font); color: var(--teal-dark); cursor: pointer; }
+    .tabs button.on { background: var(--teal); color: #fff; }
+    .intro { color: var(--cream); text-align: center; max-width: 480px; margin: .5rem auto 0; }
+    .intro h1 { color: var(--cream); font-size: 1.8rem; }
+    .log { list-style: none; padding: 0; margin: 0; }
+    .log li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid rgba(29, 94, 90, .1); font-size: .92rem; }
+    .log .d { font-weight: 700; white-space: nowrap; }
+    .log .d.plus { color: var(--sea); }
+    .log .d.minus { color: var(--red); }
+    .rw { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem 0; border-bottom: 1px solid rgba(29, 94, 90, .1); }
+    .rw .st { font-size: .8rem; font-weight: 700; padding: .3em .7em; border-radius: 99px; white-space: nowrap; }
+    .rw .st.ok { background: #e3f3ec; color: #1f7a4f; }
+    .rw .st.no { background: var(--cream); color: var(--muted); }
+    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="club-top">
+      <span id="logo"></span>
+      <a class="back" href="/">← Torna al sito</a>
+    </div>
+  </div>
+  <main class="container" id="app"><div class="loader" style="color:var(--cream)">Caricamento…</div></main>
+  <div style="height:40px"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/club.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pescheria Marekiaro · Orta di Atella — Pesce fresco ogni giorno</title>
+  <meta name="description" content="Pescheria Marekiaro di Raffaele Lupoli a Orta di Atella: pescato del giorno, box di mare pronte, crudo, frittura e prenotazioni su WhatsApp. Qualità e freschezza ogni giorno.">
+  <meta name="theme-color" content="#1d5e5a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Marekiaro">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Pescheria Marekiaro · Orta di Atella">
+  <meta property="og:description" content="Qualità e freschezza ogni giorno, dal mare alla tua tavola.">
+  <meta property="og:image" content="/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Store","name":"Pescheria Marekiaro","image":"/icons/icon-512.png",
+   "address":{"@type":"PostalAddress","streetAddress":"Via San Massimo 27","addressLocality":"Orta di Atella","postalCode":"81030","addressRegion":"CE","addressCountry":"IT"},
+   "telephone":"+390810202930","url":"/"}
+  </script>
+</head>
+<body>
+  <div class="announce hidden" id="announce"></div>
+
+  <header class="topbar">
+    <div class="container">
+      <span id="logoTop"></span>
+      <nav class="nav">
+        <a href="#pescato">Pescato</a>
+        <a href="#box" class="hide-m">Box</a>
+        <a href="#offerte" class="hide-m">Offerte</a>
+        <a href="#info" class="hide-m">Dove siamo</a>
+        <a href="/club" class="btn sm" id="clubBtn">Club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="pill">🐟 di <span id="owner">Raffaele Lupoli</span> · Orta di Atella</span>
+        <h1>Il mare di oggi,<br>sulla tua <em>tavola</em></h1>
+        <p class="lead" id="tagline">Qualità e freschezza ogni giorno, dal mare alla tua tavola.</p>
+        <div class="badges">
+          <span class="pill">⚓ <span id="years">14</span> anni di attività</span>
+          <span class="pill">🔪 Pulito e pronto da cucinare</span>
+          <span class="pill">📲 Prenoti su WhatsApp</span>
+        </div>
+        <div class="cta">
+          <a class="btn gold" href="#pescato">Guarda il pescato di oggi</a>
+          <a class="btn light" id="heroWa" target="_blank" rel="noopener"><span data-ic="wa"></span> Prenota su WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="label" id="todayLabel">Sul banco oggi</div>
+        <ul id="heroList"><li><b>Caricamento…</b></li></ul>
+        <a class="btn block" href="#pescato">Vedi tutto il pescato</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block leafy" id="pescato">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Pescato del giorno</div>
+          <h2>Arrivato stamattina</h2>
+          <p class="muted" id="dailyNote"></p>
+        </div>
+      </div>
+      <div class="chips" id="filters"></div>
+      <div class="grid" id="products"><div class="loader">Caricamento…</div></div>
+    </div>
+  </section>
+
+  <section class="block sand" id="box">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Le nostre Box</div>
+          <h2>Box di mare, pronte da ritirare</h2>
+          <p class="muted">Le prepariamo noi con il pesce migliore della settimana. Scegli, prenota su WhatsApp e passa a ritirarla.</p>
+        </div>
+      </div>
+      <div class="grid" id="boxes"></div>
+    </div>
+  </section>
+
+  <section class="block" id="offerte">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Offerte e novità</div>
+          <h2>In evidenza</h2>
+        </div>
+      </div>
+      <div class="offers" id="offers"></div>
+    </div>
+  </section>
+
+  <section class="block club-band" id="club">
+    <div class="container club-wrap">
+      <div>
+        <div class="kicker" style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);font-weight:700">Club Marekiaro</div>
+        <h2>La tua tessera punti, sul telefono</h2>
+        <p>Ogni euro di spesa diventa un punto. Accumula e ritira i premi: buoni spesa e box omaggio. In più ricevi per primo l’avviso quando arriva il pesce che ami.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Iscriviti in 30 secondi</b><br><span class="muted">Nome, telefono e un PIN. Subito <b id="welcome">10</b> punti di benvenuto.</span></div></li>
+          <li><span class="n">2</span><div><b>Mostra il QR in cassa</b><br><span class="muted">Ad ogni spesa ti carichiamo i punti.</span></div></li>
+          <li><span class="n">3</span><div><b>Ritira i premi</b><br><span class="muted">E un regalo per il tuo compleanno 🎂</span></div></li>
+        </ol>
+        <a class="btn" href="/club"><span data-ic="card"></span> Entra nel Club, è gratis</a>
+      </div>
+      <div>
+        <div class="rewards-list" id="rewards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="info">
+    <div class="container info-wrap">
+      <div>
+        <div class="kicker" style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);font-weight:700">Dove siamo</div>
+        <h2>Vieni a trovarci</h2>
+        <ul class="contact-list" id="contacts"></ul>
+        <h3 style="margin-top:1.4rem">Orari</h3>
+        <table class="hours" id="hours"></table>
+      </div>
+      <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa Pescheria Marekiaro"></iframe>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container">
+      <div>
+        <span id="logoFoot"></span>
+      </div>
+      <div class="small">
+        <div id="footAddr"></div>
+        <div>© <span id="yr"></span> Pescheria Marekiaro · <a href="/club">Club Marekiaro</a></div>
+        <div style="opacity:.6;margin-top:.4rem">Realizzato da <a href="https://www.promoapp.it" target="_blank" rel="noopener">PromoApp</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a href="#pescato">🐟 Oggi</a>
+    <a href="/club"><span data-ic="card"></span> Tessera</a>
+    <a class="wa" id="dockWa" target="_blank" rel="noopener"><span data-ic="wa"></span> Prenota</a>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
